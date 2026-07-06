@@ -77,15 +77,16 @@ def get_chroma_client():
 
 def setup_chromadb(documents, _embedding_model):
     client = get_chroma_client()
-    try:
-        client.delete_collection(name="space_facts")
-    except:
-        pass
-    collection = client.create_collection(
-        name="space_facts",
+    collection_name = f"space_facts_{_embedding_model.model_type}"
+    
+    collection = client.get_or_create_collection(
+        name=collection_name,
         embedding_function=_embedding_model.embedding_fn
     )
-    collection.add(documents=documents, ids=["doc" + str(i) for i in range(len(documents))])
+    
+    if collection.count() == 0:
+        collection.add(documents=documents, ids=["doc" + str(i) for i in range(len(documents))])
+        
     return collection
 
 def find_related_chunks(query, collection, top_k=2):
