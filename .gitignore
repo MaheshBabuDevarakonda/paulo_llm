@@ -11,3 +11,5 @@ __pycache__/
 
 # Data files
 *.csv
+chroma_db/
+rag_application/chroma_db/
