@@ -1,0 +1,4 @@
+Name: Mahesh Babu Devarakonda
+GitHub: https://github.com/MaheshBabuDevarakonda
+Repository: simple_document_rag_system
+Project Description: A simple document Question-Answering system using RAG (Retrieval-Augmented Generation) built with LangChain, FAISS, and OpenAI Embeddings.
